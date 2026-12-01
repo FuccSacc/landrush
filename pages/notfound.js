@@ -4,7 +4,7 @@ const parts = require('./_parts');
 exports.notFound = (ctx) => {
   const body = `
 <p class="official" style="margin-top:1.2rem">No record</p>
-<p class="lede">This page is not in the register.</p>
+<h1 class="lede">This page is not in the register.</h1>
 <p class="dek">Either it moved or it was never minted. Both are cheap to recover from.</p>
 
 ${parts.registerForm(ctx, { value: 'newco' })}

@@ -4,7 +4,7 @@ const parts = require('./_parts');
 exports.index = (ctx, guides) => {
   const body = `
 <p class="official" style="margin-top:1.2rem">Field notes</p>
-<p class="lede">How the register works, and how people lose names to it.</p>
+<h1 class="lede">How the register works, and how people lose names to it.</h1>
 <div class="spread prose" style="padding-top:1rem">
   ${guides
     .map(

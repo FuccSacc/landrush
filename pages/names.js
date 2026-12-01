@@ -4,7 +4,7 @@ const parts = require('./_parts');
 exports.index = (ctx, industries) => {
   const body = `
 <p class="official" style="margin-top:1.2rem">Index of trades</p>
-<p class="lede">Forty trades, forty vocabularies. Start where your buyer is.</p>
+<h1 class="lede">Forty trades, forty vocabularies. Start where your buyer is.</h1>
 <p class="dek">Each entry carries the words that trade actually uses and the reason its naming is hard. Every page drives the same register check.</p>
 
 <div class="spread" style="padding-top:1rem">

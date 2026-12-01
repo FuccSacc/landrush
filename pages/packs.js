@@ -37,7 +37,7 @@ const orderHref = (ctx, p) => {
 exports.packs = (ctx, industries) => {
   const body = `
 <p class="official" style="margin-top:1.2rem">Packs</p>
-<p class="lede">One read is free. A file is for the day you actually have to pick.</p>
+<h1 class="lede">One read is free. A file is for the day you actually have to pick.</h1>
 <p class="dek">The register changes hourly and a checked list has a shelf life, so every pack is stamped with the minute it was read and sold as a dated document, not as an evergreen PDF.</p>
 
 <div class="spread" style="padding-top:1rem">

@@ -17,7 +17,7 @@ exports.index = (ctx, tlds) => {
 
   const body = `
 <p class="official" style="margin-top:1.2rem">Registries on file</p>
-<p class="lede">Ten registries, and what each one says about you.</p>
+<h1 class="lede">Ten registries, and what each one says about you.</h1>
 <p class="dek">A TLD is a claim about the buyer, not a decoration. These are the ones worth a decision, ranked by how often they are the right answer.</p>
 
 <table>
