@@ -37,3 +37,50 @@ exports.specimen = (ctx) => {
 };
 
 exports.disclosure = () => `<p class="fine">Registrar links are affiliate links. The price you pay is the registrar's own price; the commission comes out of it, not on top.</p>`;
+
+// Static, build-time registry read. Rendered as HTML so crawlers and no-JS
+// readers get real names and real owners, not an empty list.
+exports.snapshotList = (ctx, rows) => {
+  if (!rows || !rows.length) return '';
+  const when = new Date(rows[0].at || Date.now()).toISOString().replace('T', ' ').slice(0, 16);
+
+  const items = rows
+    .map((r) => {
+      if (r.status === 'available') {
+        return `<li class="entry entry--live">
+      <span class="entry__num"></span>
+      <a class="entry__name" href="${ctx.esc(ctx.aff('porkbun', r.name))}" rel="sponsored noopener">${ctx.esc(r.name)}</a>
+      <div class="entry__row"><span class="stamp">Live</span><span class="entry__note">no registry record</span></div>
+      <div class="entry__act"><a href="${ctx.esc(ctx.aff('namecheap', r.name))}" rel="sponsored noopener">Namecheap</a></div>
+    </li>`;
+      }
+      if (r.status === 'dropping') {
+        return `<li class="entry entry--live">
+      <span class="entry__num"></span>
+      <a class="entry__name" href="${ctx.esc(ctx.aff('namecheap', r.name))}" rel="sponsored noopener">${ctx.esc(r.name)}</a>
+      <div class="entry__row"><span class="stamp stamp--redemption">Redemption</span><span class="entry__note">expired, dropping</span></div>
+    </li>`;
+      }
+      if (r.status === 'taken') {
+        const yr = r.created ? (Date.now() - new Date(r.created)) / 31557600000 : 0;
+        return `<li class="entry entry--taken">
+      <span class="entry__num"></span>
+      <span class="entry__name">${ctx.esc(r.name)}</span>
+      <div class="entry__row"><span class="entry__note">taken</span></div>
+      <div class="record">
+        <span>Registrar <b>${ctx.esc(r.registrar || 'not published')}</b></span>
+        ${r.created ? `<span>Registered <b>${ctx.esc(String(r.created).slice(0, 10))}</b>${yr >= 1 ? ` · ${yr.toFixed(1)} yr held` : ''}</span>` : ''}
+        ${r.parked ? '<b>Parked — nothing is running here</b>' : ''}
+      </div>
+    </li>`;
+      }
+      return `<li class="entry"><span class="entry__num"></span><span class="entry__name">${ctx.esc(r.name)}</span>
+      <div class="entry__row"><span class="tag">No answer</span></div></li>`;
+    })
+    .join('\n');
+
+  return `<p class="fine">Read from the registry at ${ctx.esc(when)} UTC. The register moves; reread below before you act.</p>
+<ol class="entries entries--split entries--static">
+${items}
+</ol>`;
+};

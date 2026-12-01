@@ -59,6 +59,12 @@ Nothing here is live until three accounts exist. In order of money per hour:
 
 `PLAYBOOK.md` has the numbers and the order of operations.
 
+## Distribution
+
+- `scripts/submit-indexnow.js` — pushes every sitemap URL to IndexNow (Bing,
+  Yandex, Seznam, Naver). `node scripts/submit-indexnow.js` is a dry run;
+  `--send` submits. Google ignores IndexNow and follows the sitemap.
+
 ## Known limits
 
 - ccTLD coverage is uneven by nature; `.co` and `.sh` have no endpoint at all.

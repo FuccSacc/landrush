@@ -44,7 +44,7 @@ ${parts.disclosure()}`;
   );
 };
 
-exports.tld = (ctx, t) => {
+exports.tld = (ctx, t, snap) => {
   const body = `
 <p class="official" style="margin-top:1.2rem">Registry ${ctx.esc(t.tld)}</p>
 <h1 class="lede">${ctx.esc(t.label)}</h1>
@@ -60,6 +60,9 @@ exports.tld = (ctx, t) => {
 
 <p class="fine">${ctx.esc(t.fact)}</p>
 
+${snap ? `<h2 class="official">Ten ${ctx.esc(t.label)} names, read at build</h2>${parts.snapshotList(ctx, snap)}` : ''}
+
+<h2 class="official">Read a word</h2>
 ${parts.registerForm(ctx, { value: 'newco', tld: t.tld })}
 ${parts.entries()}
 

@@ -34,18 +34,21 @@ exports.index = (ctx, industries) => {
   );
 };
 
-const tradeBlock = (ctx, ind, tld) => `
+const tradeBlock = (ctx, ind, tld, snap) => `
 <p class="official" style="margin-top:1.2rem">Trade ${ctx.esc(ind.slug)}${tld ? ` · .${tld.tld}` : ''}</p>
 <h1 class="lede">${ctx.esc(ind.label)}</h1>
 <p class="dek">${ctx.esc(ind.angle)}</p>
 <p class="fine">Bought by ${ctx.esc(ind.buyer)}. Roots in use: ${ind.roots.map((r) => ctx.esc(r)).join(', ')}.</p>
 
+${snap ? `<h2 class="official">Ten in the register now</h2>${parts.snapshotList(ctx, snap)}` : ''}
+
+<h2 class="official">Read your own word</h2>
 ${parts.registerForm(ctx, { value: ind.roots[0], tld: tld ? tld.tld : 'com' })}
 ${parts.entries()}`;
 
-exports.industry = (ctx, ind) => {
+exports.industry = (ctx, ind, snap) => {
   const others = ind.slug;
-  const body = `${tradeBlock(ctx, ind)}
+  const body = `${tradeBlock(ctx, ind, null, snap)}
 
 <section>
   <h2 class="official">Read it under another registry</h2>
@@ -81,7 +84,7 @@ ${parts.disclosure()}`;
 };
 
 exports.industryTld = (ctx, ind, tld) => {
-  const body = `${tradeBlock(ctx, ind, tld)}
+  const body = `${tradeBlock(ctx, ind, tld, null)}
 
 <section>
   <h2 class="official">.${ctx.esc(tld.tld)} as a choice</h2>

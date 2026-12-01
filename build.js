@@ -15,6 +15,18 @@ const industries = require('./data/industries');
 const tlds = require('./data/tlds');
 const guides = require('./data/guides');
 const lexicon = require('./data/lexicon');
+const snapshot = require('./snapshot');
+
+// One source of truth for the generator: load the browser module's source and
+// strip its import/export keywords rather than keeping a second copy.
+const rnameSrc = fs
+  .readFileSync(path.join(__dirname, 'assets', 'js', 'rname.js'), 'utf8')
+  .replace(/^import .*$/m, '')
+  .replace(/export (function|const) /g, '$1 ');
+const rname = new Function(
+  'ONSETS', 'NUCLEI', 'CODAS', 'TAILS', 'CHUNKS',
+  rnameSrc + '\nreturn { ordered, clean };'
+)(lexicon.ONSETS, lexicon.NUCLEI, lexicon.CODAS, lexicon.TAILS, lexicon.CHUNKS);
 
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const write = (p, s) => {
@@ -56,7 +68,40 @@ const esc = (s) =>
 const url = (p) => cfg('origin') + '/' + p.replace(/^\//, '');
 const aff = (which, name) => cfg('affiliates.' + which).replace('{name}', name);
 
-function head({ title, desc, canonical, base, extraHead = '' }) {
+const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
+
+// Breadcrumbs + application schema, built from the route itself.
+function schemaFor(href, title) {
+  const parts = href.split('/').filter(Boolean);
+  const labels = { names: 'Names', tlds: 'Registries', guides: 'Field notes', packs: 'Packs', how: 'Mechanism' };
+  const crumbs = [{ '@type': 'ListItem', position: 1, name: cfg('brand'), item: cfg('origin') + '/' }];
+  parts.forEach((seg, i) => {
+    crumbs.push({
+      '@type': 'ListItem',
+      position: i + 2,
+      name: labels[seg] || seg.replace(/-/g, ' '),
+      item: cfg('origin') + '/' + parts.slice(0, i + 1).join('/') + '/',
+    });
+  });
+  const out = [ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs })];
+  if (parts.length === 0) {
+    out.push(
+      ld({
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: cfg('brand'),
+        url: cfg('origin') + '/',
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        description: 'Live domain availability read from the registry itself, with the owner and registration date of every taken name.',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      })
+    );
+  }
+  return out.join('\n');
+}
+
+function head({ title, desc, canonical, base, extraHead = '', href = '/' }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -72,12 +117,17 @@ function head({ title, desc, canonical, base, extraHead = '' }) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${esc(canonical)}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/BodoniModa.css">
 <link rel="stylesheet" href="assets/css/Spectral.css">
 <link rel="stylesheet" href="assets/css/CourierPrime.css">
 <link rel="stylesheet" href="assets/css/register.css">
+<meta property="og:image" content="${esc(url('/assets/og.png'))}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="${esc(url('/assets/og.png'))}">
+${schemaFor(href, title)}
 ${extraHead}
 </head>
 <body>
@@ -139,7 +189,7 @@ function footer() {
 }
 
 function page(meta, body) {
-  return `${head(meta)}${masthead(meta.active)}
+  return `${head({ href: meta.href || '/', ...meta })}${masthead(meta.active)}
 
 <main id="main">
 ${body}
@@ -177,43 +227,64 @@ const ctxFor = (href) => {
   // base must be relative to the page's directory: two segments deep -> ../../
   const depth = href.split('/').filter(Boolean).length;
   const base = depth <= 0 ? './' : '../'.repeat(depth);
-  return { CFG, cfg, esc, url, aff, base, head, masthead, footer, page, href };
+  const routePage = (meta, body) => page({ ...meta, href }, body);
+  return { CFG, cfg, esc, url, aff, base, head, masthead, footer, page: routePage, href };
 };
 
 const routes = [];
-const add = (href, build) => routes.push({ href, html: build(ctxFor(href)) });
+const add = (href, build) => routes.push({ href, build });
 
 add('/', (c) => T.home.home(c));
 add('/names/', (c) => T.names.index(c, industries));
 for (const ind of industries) {
-  add(`/names/${ind.slug}/`, (c) => T.names.industry(c, ind));
+  add(`/names/${ind.slug}/`, (c) => T.names.industry(c, ind, ind.snap));
   for (const t of tlds.slice(0, 5)) add(`/names/${ind.slug}/${t.tld}/`, (c) => T.names.industryTld(c, ind, t));
 }
 add('/tlds/', (c) => T.tlds.index(c, tlds));
-for (const t of tlds) add(`/tlds/${t.tld}/`, (c) => T.tlds.tld(c, t));
+for (const t of tlds) add(`/tlds/${t.tld}/`, (c) => T.tlds.tld(c, t, t.snap));
 add('/guides/', (c) => T.guides.index(c, guides));
 for (const g of guides) add(`/guides/${g.slug}/`, (c) => T.guides.guide(c, g));
 add('/packs/', (c) => T.packs.packs(c, industries));
 add('/how/', (c) => T.how.how(c));
 
-for (const r of routes) {
-  write(r.href.replace(/^\//, '') + 'index.html', r.html);
+// Registry snapshot: ten names per trade, ten per registry, read once at build
+// and rendered as static entries so the pages carry real data without JS.
+async function snapshots() {
+  const jobs = [];
+  for (const ind of industries) {
+    const names = rname.ordered(ind.roots, 10, 1).map((w) => `${w}.com`);
+    jobs.push(snapshot.many(names).then((rows) => { ind.snap = rows; }));
+  }
+  for (const t of tlds) {
+    const names = rname.ordered('newco', 10, 1).map((w) => `${w}.${t.tld}`);
+    jobs.push(snapshot.many(names).then((rows) => { t.snap = rows; }));
+  }
+  await Promise.all(jobs);
 }
-write('404.html', T.notfound.notFound(ctxFor('/404')));
 
-// ---- plumbing --------------------------------------------------------------
-write('.nojekyll', '');
+(async () => {
+  await snapshots();
+  snapshot.save();
 
-write(
-  'sitemap.xml',
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes
-    .map((r) => `  <url><loc>${esc(url(r.href))}</loc></url>`)
-    .join('\n')}\n</urlset>\n`
-);
-write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${url('/sitemap.xml')}\n`);
-write(
-  'favicon.svg',
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#14100c"/><text x="16" y="23" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#e8e2d5" text-anchor="middle">L</text></svg>\n`
-);
+  for (const r of routes) {
+    write(r.href.replace(/^\//, '') + 'index.html', r.build(ctxFor(r.href)));
+  }
+  write('404.html', T.notfound.notFound(ctxFor('/404')));
 
-console.log(`built ${routes.length + 1} pages across ${industries.length} trades and ${tlds.length} registries`);
+  // ---- plumbing ------------------------------------------------------------
+  write('.nojekyll', '');
+
+  write(
+    'sitemap.xml',
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes
+      .map((r) => `  <url><loc>${esc(url(r.href))}</loc></url>`)
+      .join('\n')}\n</urlset>\n`
+  );
+  write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${url('/sitemap.xml')}\n`);
+  write(
+    'favicon.svg',
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#14100c"/><text x="16" y="23" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#e8e2d5" text-anchor="middle">L</text></svg>\n`
+  );
+
+  console.log(`built ${routes.length + 1} pages across ${industries.length} trades and ${tlds.length} registries`);
+})();
