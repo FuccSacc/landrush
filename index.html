@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landrush — read the register, find out who is sitting on the name</title>
+<meta name="description" content="Bulk domain availability from the registry itself: live RDAP checks, the owner, the registration date, and backorder routes on names that are dropping. Free, no account.">
+<base href="./">
+<link rel="canonical" href="https://fuccsacc.github.io/landrush/">
+<meta name="theme-color" content="#e8e2d5">
+<meta property="og:site_name" content="Landrush">
+<meta property="og:title" content="Landrush — read the register, find out who is sitting on the name">
+<meta property="og:description" content="Bulk domain availability from the registry itself: live RDAP checks, the owner, the registration date, and backorder routes on names that are dropping. Free, no account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fuccsacc.github.io/landrush/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/BodoniModa.css">
+<link rel="stylesheet" href="assets/css/Spectral.css">
+<link rel="stylesheet" href="assets/css/CourierPrime.css">
+<link rel="stylesheet" href="assets/css/register.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to the register</a><header class="masthead">
+  <div class="masthead__top">
+    <p class="edition">Edition 2026-12-01 · Public record · Free to read</p>
+    <p class="clock">Next registry sweep <b data-clock></b></p>
+  </div>
+  <div class="masthead__mid">
+    <a class="wordmark" href="">Landrush</a>
+    <p class="strap">Names, and who is sitting on them.</p>
+  </div>
+  <nav class="nav" aria-label="Sections">
+    <a href="names/">Names</a>
+    <a href="tlds/">Registries</a>
+    <a href="guides/">Field notes</a>
+    <a href="packs/">Packs</a>
+    <a href="how/">Mechanism</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<div class="masthead-rule"></div>
+<p class="official" style="margin-top:1.2rem">The register · bulk check · no account</p>
+<p class="lede">Every taken name is somebody's asset. Here is whose.</p>
+<p class="dek">Type a word. Landrush mints brandable variants, asks the registry about each one, and shows you the owner, the date, and whether it is about to drop — for free, in bulk, without a registrar's sales page in the way.</p>
+
+<form class="register" data-form novalidate>
+  <label class="register__label" for="q">Search the register</label>
+  <div class="register__row">
+    <input id="q" type="search" name="q" value="" placeholder="roastery" data-q
+      autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="qhint">
+    <select aria-label="Registry" data-tld><option value="com" selected>.com</option><option value="io">.io</option><option value="ai">.ai</option><option value="dev">.dev</option><option value="co">.co</option><option value="app">.app</option><option value="net">.net</option><option value="xyz">.xyz</option><option value="sh">.sh</option><option value="studio">.studio</option></select>
+    <button class="btn btn--stamp" type="submit" data-go>Read the register</button>
+  </div>
+  <p class="register__meta" id="qhint">
+    <span>Free, ungated, no account. <b data-count>24</b> names per read.</span>
+    <button class="btn btn--ghost" type="button" data-again disabled>Reshuffle</button>
+    <button class="btn btn--ghost" type="button" data-copy>Copy live names</button>
+    <button class="btn btn--ghost" type="button" data-bulk>Need 60?</button>
+  </p>
+</form>
+<p class="live-region" role="status" aria-live="polite" data-status>
+  Type a word and read the register. Every verdict comes straight from the registry running the TLD.
+</p>
+<ol class="entries entries--split" data-entries></ol>
+
+<section>
+  <h2 class="official">Specimen</h2>
+  <div class="specimen" aria-label="Specimen names">
+  <button type="button" data-specimen="holm">holm</button>
+  <button type="button" data-specimen="cinderly">cinderly</button>
+  <button type="button" data-specimen="northloam">northloam</button>
+  <button type="button" data-specimen="tallow">tallow</button>
+  <button type="button" data-specimen="brimstone">brimstone</button>
+  <button type="button" data-specimen="kestrel">kestrel</button>
+  <button type="button" data-specimen="quarry">quarry</button>
+  <button type="button" data-specimen="sedge">sedge</button>
+  <button type="button" data-specimen="wickline">wickline</button>
+  <button type="button" data-specimen="delve">delve</button>
+  <button type="button" data-specimen="ember">ember</button>
+  <button type="button" data-specimen="stook">stook</button>
+</div>
+  <p class="fine">Twelve names from the file. Click one to read it.</p>
+</section>
+
+<section>
+  <h2 class="official">The mechanism, in three moves</h2>
+  <div class="spread spread--3 prose">
+    <div>
+      <h3>1 · The registry answers</h3>
+      <p>Availability is not a registrar's opinion. It is the registry's record, read over RDAP: <code>200</code> means somebody holds it, <code>404</code> means nothing does. No key, no quota, no reseller cache.</p>
+    </div>
+    <div>
+      <h3>2 · A "taken" is a lead</h3>
+      <p>Instead of a dead end you get the registrar, the registration date, the expiry and the nameservers. Invented last month at a parking registrar reads differently to 2009 at a real company.</p>
+    </div>
+    <div>
+      <h3>3 · You act</h3>
+      <p>Live names go to a registrar in one click. Names in redemption get backordered. Names somebody wants stay on a watchlist. Nothing is gated to make you sign up.</p>
+    </div>
+  </div>
+  <p class="fine">Registrar links are affiliate links. The price you pay is the registrar's own price; the commission comes out of it, not on top.</p>
+</section>
+
+<section id="packs">
+  <h2 class="official">If 24 is not enough</h2>
+  <div class="spread">
+    <div class="prose">
+      <p>One read is free and stays free. Sixty checked names in a single trade, with the register read and the owners recorded, is a <strong>$19 pack</strong> — a page you keep, not a PDF of guesses.</p>
+      <p>Names in a pack are checked at the moment it is built and stamped with the read time, because a checked list is only worth what it was worth on the day.</p>
+      <p><a class="btn" href="packs/">See the packs</a></p>
+    </div>
+    <div class="prose">
+      <h3>Or hand it over</h3>
+      <p>A naming job is $95 flat: five days, forty checked names, three finalists with the register read on delivery, and the reasoning written out. Pay only when a shortlist lands.</p>
+      <p><a href="mailto:selliott2004@icloud.com?subject=Naming%20job&body=Trade%3A%0AWhat%20it%20is%20for%3A%0ADeadline%3A">Brief a naming job</a></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="official">Field notes</h2>
+  <div class="prose">
+    <p><a href="guides/what-is-rdap/">What RDAP is, and why WHOIS is going away</a> — the protocol this page is built on, and the one replacing port 43.</p>
+    <p><a href="guides/check-if-a-domain-is-available/">How to check whether a domain is available</a> — the registrar search box is not a check; it is a sales page with a cache in front of it.</p>
+    <p><a href="guides/how-to-value-a-taken-domain/">Reading a taken domain</a> — squatter or real owner; the record tells you before you email anyone.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="official">Corrections</h2>
+  <div class="prose">
+    <p>Registries answer inconsistently. ccTLDs adopt RDAP at uneven speed, so some names come back "no answer" rather than live or taken — that is the registry declining, not a guess. Prices are ranges and drift. If a record here is wrong, write to <a href="mailto:selliott2004@icloud.com">selliott2004@icloud.com</a> and it gets fixed the same day.</p>
+  </div>
+</section>
+</main>
+
+<footer class="colophon">
+  <div class="colophon__grid">
+    <div>
+      <h2 class="official">Colophon</h2>
+      <p>Set in Bodoni Moda, Spectral and Courier Prime. Availability is read live from the registry over RDAP, the public record protocol; nothing is cached longer than ten minutes.</p>
+      <p class="fine">Prices are ranges and drift. Registrar links are affiliate links — the site is paid a commission when one of them sells something. The check itself is never gated and never sold.</p>
+    </div>
+    <div>
+      <h2 class="official">Sections</h2>
+      <ul class="plain">
+        <li><a href="names/">Names by trade</a></li>
+        <li><a href="tlds/">Registries</a></li>
+        <li><a href="guides/">Field notes</a></li>
+        <li><a href="packs/">Packs</a></li>
+        <li><a href="how/">Mechanism</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="official">Correspondence</h2>
+      <p><a href="mailto:selliott2004@icloud.com">selliott2004@icloud.com</a></p>
+      <p class="fine">Naming work, corrections, or a takedown: write plainly, expect a reply within a day.</p>
+    </div>
+  </div>
+  <p class="imprint">Landrush · <span data-year></span> · Not a registrar; never takes a card for a domain.</p>
+</footer>
+<script type="module" src="assets/js/ui.js"></script>
+<script type="module" src="assets/js/checker.js"></script>
+</body>
+</html>
