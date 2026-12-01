@@ -1,5 +1,6 @@
 'use strict';
 const parts = require('./_parts');
+const industries = require('../data/industries');
 
 exports.index = (ctx, guides) => {
   const body = `
@@ -29,6 +30,14 @@ ${parts.disclosure()}`;
   );
 };
 
+// Four trades per note, chosen deterministically so the links are stable and
+// every trade gains inbound links from a page that is actually about names.
+const related = (g) => {
+  let h = 0;
+  for (const ch of g.slug) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return Array.from({ length: 4 }, (_, i) => industries[(h + i * 7) % industries.length]);
+};
+
 exports.guide = (ctx, g) => {
   const body = `
 <p class="official" style="margin-top:1.2rem">Field note · ${ctx.esc(g.slug)}</p>
@@ -41,6 +50,15 @@ exports.guide = (ctx, g) => {
 
 ${parts.registerForm(ctx, { value: 'newco' })}
 ${parts.entries()}
+
+<section>
+  <h2 class="official">Read it in a trade</h2>
+  <div class="prose">
+    <ul class="plain index-list">
+      ${related(g).map((i) => `<li><a href="names/${ctx.esc(i.slug)}/">${ctx.esc(i.label)}</a></li>`).join('\n      ')}
+    </ul>
+  </div>
+</section>
 
 <section>
   <h2 class="official">Read the register now</h2>
