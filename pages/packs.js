@@ -85,7 +85,7 @@ exports.packs = (ctx, industries) => {
   <h2 class="official">Free, still</h2>
   <div class="prose">
     <p>None of this replaces the front page. Twenty-four names, live from the registry, no account, no email wall.</p>
-    <p><a class="btn btn--ghost" href="../">Open the register</a></p>
+    <p><a class="btn btn--ghost" href="./">Open the register</a></p>
   </div>
 </section>`;
 

@@ -7,7 +7,7 @@ exports.index = (ctx, tlds) => {
     .sort((a, b) => b.weight - a.weight)
     .map(
       (t) => `<tr>
-      <td><a href="${ctx.esc(t.tld)}/">${ctx.esc(t.label)}</a></td>
+      <td><a href="tlds/${ctx.esc(t.tld)}/">${ctx.esc(t.label)}</a></td>
       <td>${ctx.esc(t.operator)}</td>
       <td>${ctx.esc(t.kind)}</td>
       <td class="num">${ctx.esc(t.price)}</td>
@@ -67,7 +67,7 @@ ${parts.entries()}
   <h2 class="official">When it is the wrong answer</h2>
   <div class="prose">
     <p>If the name will be said out loud on a call, a two-letter code that is not the obvious one costs you a correction every time. If it is infrastructure or mail, the oldest fallback still reads as infrastructure. If it is a cheap experiment, pay the cheap price and expect to move later.</p>
-    <p><a href="../">All registries</a> · <a href="../../names/">Names by trade</a></p>
+    <p><a href="./">All registries</a> · <a href="names/">Names by trade</a></p>
   </div>
 </section>
 ${parts.disclosure()}`;
@@ -78,7 +78,7 @@ ${parts.disclosure()}`;
       desc: `${t.note} Operator: ${t.operator}. Live register check for ${t.label}.`,
       canonical: ctx.url(`/tlds/${t.tld}/`),
       base: ctx.base,
-      scripts: '<script type="module" src="../../assets/js/checker.js"></script>',
+      scripts: '<script type="module" src="assets/js/checker.js"></script>',
     },
     body
   );

@@ -33,7 +33,7 @@ exports.how = (ctx) => {
 <section>
   <h2 class="official">Read before you buy a TLD</h2>
   <div class="prose">
-    <p><a href="../tlds/">Registries on file</a> · <a href="../guides/how-to-value-a-taken-domain/">Reading a taken domain</a> · <a href="../guides/approach-a-domain-owner/">Approaching an owner</a></p>
+    <p><a href="tlds/">Registries on file</a> · <a href="guides/how-to-value-a-taken-domain/">Reading a taken domain</a> · <a href="guides/approach-a-domain-owner/">Approaching an owner</a></p>
   </div>
 </section>`;
 

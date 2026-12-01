@@ -9,7 +9,7 @@ exports.index = (ctx, guides) => {
   ${guides
     .map(
       (g) => `<div>
-    <h2 style="font-family:var(--display);font-size:1.35rem;letter-spacing:-0.02em"><a href="${ctx.esc(g.slug)}/">${ctx.esc(g.title)}</a></h2>
+    <h2 style="font-family:var(--display);font-size:1.35rem;letter-spacing:-0.02em"><a href="guides/${ctx.esc(g.slug)}/">${ctx.esc(g.title)}</a></h2>
     <p class="fine">${ctx.esc(g.dek)}</p>
   </div>`
     )
@@ -46,7 +46,7 @@ ${parts.entries()}
   <h2 class="official">Read the register now</h2>
   <div class="prose">
     <p>Everything above is a claim you can check in one click: type a word, get the registry's answer, and its record if somebody holds it.</p>
-    <p><a href="../">All field notes</a> · <a href="../../names/">Names by trade</a></p>
+    <p><a href="./">All field notes</a> · <a href="names/">Names by trade</a></p>
   </div>
 </section>
 ${parts.disclosure()}`;
@@ -57,7 +57,7 @@ ${parts.disclosure()}`;
       desc: g.dek,
       canonical: ctx.url(`/guides/${g.slug}/`),
       base: ctx.base,
-      scripts: '<script type="module" src="../../assets/js/checker.js"></script>',
+      scripts: '<script type="module" src="assets/js/checker.js"></script>',
     },
     body
   );

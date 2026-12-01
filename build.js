@@ -174,7 +174,8 @@ const T = {
 };
 
 const ctxFor = (href) => {
-  const depth = href.split('/').filter(Boolean).length - (href.endsWith('/') ? 1 : 0);
+  // base must be relative to the page's directory: two segments deep -> ../../
+  const depth = href.split('/').filter(Boolean).length;
   const base = depth <= 0 ? './' : '../'.repeat(depth);
   return { CFG, cfg, esc, url, aff, base, head, masthead, footer, page, href };
 };

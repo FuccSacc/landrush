@@ -13,7 +13,7 @@ ${parts.entries()}
 <section>
   <h2 class="official">Sections</h2>
   <div class="prose">
-    <p><a href="../">The register</a> · <a href="../names/">Names by trade</a> · <a href="../guides/">Field notes</a> · <a href="../packs/">Packs</a></p>
+    <p><a href="./">The register</a> · <a href="names/">Names by trade</a> · <a href="guides/">Field notes</a> · <a href="packs/">Packs</a></p>
   </div>
 </section>`;
 
@@ -23,7 +23,7 @@ ${parts.entries()}
       desc: 'That page is not in the register. Read a name instead.',
       canonical: ctx.url('/404'),
       base: '../',
-      scripts: '<script type="module" src="../assets/js/checker.js"></script>',
+      scripts: '<script type="module" src="assets/js/checker.js"></script>',
     },
     body
   );

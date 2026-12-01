@@ -10,7 +10,7 @@ exports.index = (ctx, industries) => {
 <div class="spread" style="padding-top:1rem">
   <ul class="index-list plain">
     ${industries
-      .map((i) => `<li><a href="${ctx.esc(i.slug)}/">${ctx.esc(i.label)}</a></li>`)
+      .map((i) => `<li><a href="names/${ctx.esc(i.slug)}/">${ctx.esc(i.label)}</a></li>`)
       .join('\n    ')}
   </ul>
 </div>
@@ -19,7 +19,7 @@ exports.index = (ctx, industries) => {
   <h2 class="official">Not listed</h2>
   <div class="prose">
     <p>Use the register directly on the front page — the generator takes any word, including a trade nobody has written an entry for yet.</p>
-    <p><a class="btn" href="../">Open the register</a></p>
+    <p><a class="btn" href="./">Open the register</a></p>
   </div>
 </section>`;
 
@@ -51,9 +51,9 @@ exports.industry = (ctx, ind) => {
   <h2 class="official">Read it under another registry</h2>
   <div class="prose">
     <ul class="plain index-list">
-      <li><a href="../">All trades</a></li>
+      <li><a href="./">All trades</a></li>
       ${['com', 'io', 'ai', 'dev', 'co']
-        .map((t) => `<li><a href="${t}/">${ctx.esc(ind.label)} under .${t}</a></li>`)
+        .map((t) => `<li><a href="names/${ctx.esc(ind.slug)}/${t}/">${ctx.esc(ind.label)} under .${t}</a></li>`)
         .join('\n      ')}
     </ul>
   </div>
@@ -63,7 +63,7 @@ exports.industry = (ctx, ind) => {
   <h2 class="official">Take the whole file</h2>
   <div class="prose">
     <p>Sixty names in ${ctx.esc(ind.label)}, every one read against the register and stamped with the time it was read, delivered as a page you keep. $19.</p>
-    <p><a class="btn" href="../../packs/">Packs</a></p>
+    <p><a class="btn" href="packs/">Packs</a></p>
   </div>
 </section>
 ${parts.disclosure()}`;
@@ -74,7 +74,7 @@ ${parts.disclosure()}`;
       desc: `${ind.angle} Live register check for ${ind.label.toLowerCase()} names.`,
       canonical: ctx.url(`/names/${others}/`),
       base: ctx.base,
-      scripts: '<script type="module" src="../../assets/js/checker.js"></script>',
+      scripts: '<script type="module" src="assets/js/checker.js"></script>',
     },
     body
   );
@@ -96,9 +96,9 @@ exports.industryTld = (ctx, ind, tld) => {
   <h2 class="official">Elsewhere on this trade</h2>
   <div class="prose">
     <ul class="plain index-list">
-      <li><a href="../">${ctx.esc(ind.label)}, any registry</a></li>
-      <li><a href="../../tlds/${ctx.esc(tld.tld)}/">More on .${ctx.esc(tld.tld)}</a></li>
-      <li><a href="../../names/">All trades</a></li>
+      <li><a href="./">${ctx.esc(ind.label)}, any registry</a></li>
+      <li><a href="tlds/${ctx.esc(tld.tld)}/">More on .${ctx.esc(tld.tld)}</a></li>
+      <li><a href="names/">All trades</a></li>
     </ul>
   </div>
 </section>
@@ -110,7 +110,7 @@ ${parts.disclosure()}`;
       desc: `Live .${tld.tld} availability for ${ind.label.toLowerCase()} names, with the registry record behind every taken answer.`,
       canonical: ctx.url(`/names/${ind.slug}/${tld.tld}/`),
       base: ctx.base,
-      scripts: '<script type="module" src="../../assets/js/checker.js"></script>',
+      scripts: '<script type="module" src="assets/js/checker.js"></script>',
     },
     body
   );
