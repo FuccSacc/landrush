@@ -58,6 +58,7 @@ ${parts.entries()}
 <section>
   <h2 class="official">Field notes</h2>
   <div class="prose">
+    <p><a href="weekly.xml">Subscribe to the weekly naming guide (RSS)</a></p>
     <p><a href="guides/what-is-rdap/">What RDAP is, and why WHOIS is going away</a> — the protocol this page is built on, and the one replacing port 43.</p>
     <p><a href="guides/check-if-a-domain-is-available/">How to check whether a domain is available</a> — the registrar search box is not a check; it is a sales page with a cache in front of it.</p>
     <p><a href="guides/how-to-value-a-taken-domain/">Reading a taken domain</a> — squatter or real owner; the record tells you before you email anyone.</p>
@@ -76,6 +77,7 @@ ${parts.entries()}
       title: 'Landrush — read the register, find out who is sitting on the name',
       desc: 'Bulk domain availability from the registry itself: live RDAP checks, the owner, the registration date, and backorder routes on names that are dropping. Free, no account.',
       canonical: ctx.url('/'),
+      extraHead: '<link rel="alternate" type="application/rss+xml" title="Landrush weekly naming guide" href="weekly.xml">',
       base: ctx.base,
       scripts: '<script type="module" src="assets/js/checker.js"></script>',
     },

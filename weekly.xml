@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>Landrush weekly naming guide</title>
+    <link>https://fuccsacc.github.io/landrush/names/</link>
+    <description>A practical domain naming exercise for a different trade each week.</description>
+    <item>
+      <title>Choosing a domain for coffee</title>
+      <link>https://fuccsacc.github.io/landrush/names/coffee/?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=weekly_naming</link>
+      <guid isPermaLink="true">https://fuccsacc.github.io/landrush/names/coffee/</guid>
+      <description>Put the name on the smallest thing you sell. On a sample bag, the brand has to share space with the farm, origin and roast date. A name like “Colombia Light” could disappear into the product description. Try setting the same name above two very different coffees and see whether a buyer can still pick out the roaster.</description>
+      <pubDate>Fri, 04 Dec 2026 17:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

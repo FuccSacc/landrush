@@ -1,0 +1,36 @@
+name: Publish weekly naming guide
+on:
+  schedule:
+    - cron: '17 17 * * 5'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: landrush-weekly-feed
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update subscription feed
+        run: |
+          python3 scripts/weekly.py
+          if ! git diff --quiet -- weekly.xml; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add weekly.xml
+            git commit -m "Publish weekly Landrush naming guide"
+            git push origin HEAD:main
+          fi
+      - name: Verify or request Pages publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! curl --fail --silent --show-error "https://fuccsacc.github.io/landrush/weekly.xml?rev=$GITHUB_RUN_ID" | cmp -s - weekly.xml; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
