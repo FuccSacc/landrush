@@ -1,5 +1,6 @@
 'use strict';
 const parts = require('./_parts');
+const guidance = require('../data/naming-guidance.json');
 
 exports.index = (ctx, industries) => {
   const body = `
@@ -49,6 +50,13 @@ ${parts.entries()}`;
 exports.industry = (ctx, ind, snap) => {
   const others = ind.slug;
   const body = `${tradeBlock(ctx, ind, null, snap)}
+
+<section>
+  <h2 class="official">What to avoid when choosing a name</h2>
+  <div class="prose">
+    ${guidance[ind.slug].map((paragraph) => `<p>${ctx.esc(paragraph)}</p>`).join('\n    ')}
+  </div>
+</section>
 
 <section>
   <h2 class="official">Read it under another registry</h2>
